@@ -1,0 +1,11 @@
+{
+  "name": "happy-birthday-jigyasa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Birthday Website",
+  "scripts": {
+    "build": "echo 'No build required'"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

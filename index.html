@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday JIGYASA 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              rose: {
+                50: '#fff1f2',
+                100: '#ffe4e6',
+                200: '#fecdd3',
+                300: '#fda4af',
+                400: '#fb7185',
+                500: '#f43f5e',
+                600: '#e11d48',
+                700: '#be123c',
+                800: '#9f1239',
+                900: '#881337',
+                950: '#4c0519',
+              },
+              brand: {
+                light: '#fff0f5', // Lavender Blush
+                DEFAULT: '#ffb7c5', // Cherry Blossom
+                dark: '#ff69b4', // Hot Pink
+              }
+            },
+            fontFamily: {
+              sans: ['Quicksand', 'sans-serif'],
+              cursive: ['Dancing Script', 'cursive'],
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'spin-slow': 'spin 3s linear infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Babel for JSX transformation in browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Import Map -->
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "framer-motion": "https://esm.sh/framer-motion@10.16.16?deps=react@18.3.1,react-dom@18.3.1",
+    "lucide-react": "https://esm.sh/lucide-react@0.292.0?deps=react@18.3.1",
+    "react-confetti": "https://esm.sh/react-confetti@6.1.0?deps=react@18.3.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+  </head>
+  <body class="bg-rose-50 text-gray-800 dark:bg-rose-950 dark:text-rose-100 transition-colors duration-500">
+    <div id="root"></div>
+
+    <script type="text/babel" data-presets="react,typescript" data-type="module">
+      import React, { useState, useEffect, useRef } from 'react';
+      import ReactDOM from 'react-dom/client';
+      import { motion, AnimatePresence } from 'framer-motion';
+      import { Heart, ArrowDown, Gift, Lock, Unlock, Send, Star, Mail, X, Music, Pause, Play, Sun, Moon, Volume2 } from 'lucide-react';
+      import Confetti from 'react-confetti';
+
+      // --- CONSTANTS ---
+      const BIRTHDAY_DATE = "2024-11-23T00:00:00";
+      const NICKNAMES = ["JIGYASA", "MYNKPGLU", "KHUSHI"];
+      const SENDER_NAME = "Mayank";
+      const SECRET_PASSWORD = "MYNKPGLU";
+
+      const LOVE_NOTES = [
+        "You’re my comfort person 💕",
+        "You make my world soft and beautiful ✨",
+        "Every moment with you is a treasure 💎",
+        "Your smile is my favorite sunrise ☀️",
+        "I love you more than words can explain 🌸",
+        "Happy Birthday to my favorite human! 🎂"
+      ];
+
+      const LETTER_CONTENT = `
+My Dearest Jigyasa (My Mynkpglu, My Khushi),
+
+Happy Birthday! 💖
+
+On this special day, I just want to remind you of how incredibly precious you are to me. You bring so much light, warmth, and happiness into my life just by being you.
+
+Watching you grow and evolve is my favorite thing. You have the kindest heart and the most beautiful soul. I hope this year brings you as much joy as you bring to everyone around you.
+
+Thank you for being my comfort person, my best friend, and my love. I promise to always be there to celebrate your wins and hold your hand through the challenges.
+
+I love you endlessly.
+
+Yours always,
+Mayank
+`;
+
+      // --- COMPONENTS ---
+
+      // 1. Hero Component
+      const Hero = () => {
+        const [windowSize, setWindowSize] = useState({ width: window.innerWidth, height: window.innerHeight });
+
+        useEffect(() => {
+          const handleResize = () => setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+          window.addEventListener('resize', handleResize);
+          return () => window.removeEventListener('resize', handleResize);
+        }, []);
+
+        return (
+          <div className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-rose-100 via-pink-100 to-rose-50 dark:from-rose-950 dark:via-rose-900 dark:to-rose-950">
+            <Confetti
+              width={windowSize.width}
+              height={windowSize.height}
+              numberOfPieces={200}
+              recycle={true}
+              colors={['#ffb7c5', '#ff69b4', '#f43f5e', '#ffffff']}
+              gravity={0.05}
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.5 }}
+              className="z-10 text-center px-4"
+            >
+              <motion.div 
+                  animate={{ scale: [1, 1.1, 1] }}
+                  transition={{ repeat: Infinity, duration: 3 }}
+                  className="inline-block mb-4"
+              >
+                  <Heart className="w-16 h-16 text-rose-500 fill-rose-500 drop-shadow-lg" />
+              </motion.div>
+              
+              <h1 className="text-5xl md:text-7xl font-bold text-rose-600 dark:text-rose-300 font-cursive mb-4 drop-shadow-sm">
+                Happy Birthday JIGYASA 💖
+              </h1>
+              
+              <p className="text-xl md:text-3xl text-rose-400 dark:text-rose-200 font-medium tracking-wide mt-4">
+                From Your JIGYASAPGLU ♥
+              </p>
+            </motion.div>
+
+            <motion.div 
+              className="absolute bottom-10 z-10"
+              animate={{ y: [0, 10, 0] }}
+              transition={{ repeat: Infinity, duration: 2 }}
+            >
+              <ArrowDown className="text-rose-400 w-8 h-8" />
+            </motion.div>
+          </div>
+        );
+      };
+
+      // 2. Countdown Component
+      const Countdown = ({ onUnlock }) => {
+        const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        const [isBirthday, setIsBirthday] = useState(false);
+
+        useEffect(() => {
+          const calculateTimeLeft = () => {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            // Target: 23rd November
+            let targetDate = new Date(currentYear, 10, 23); // Month is 0-indexed (10 = Nov)
+
+            // If passed this year, target next year
+            if (now.getTime() > targetDate.getTime() && now.getDate() !== 23) {
+              targetDate = new Date(currentYear + 1, 10, 23);
+            }
+
+            const difference = targetDate.getTime() - now.getTime();
+
+            // Check if it's the birthday (23rd Nov) and time difference is small or negative (meaning today)
+            if ((difference <= 0 && now.getDate() === 23 && now.getMonth() === 10) || (now.getDate() === 23 && now.getMonth() === 10)) {
+               setIsBirthday(true);
+               if (onUnlock) onUnlock();
+               return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+            }
+            
+            setIsBirthday(false);
+
+            return {
+              days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+              hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+              minutes: Math.floor((difference / 1000 / 60) % 60),
+              seconds: Math.floor((difference / 1000) % 60),
+            };
+          };
+
+          // Initial check
+          setTimeLeft(calculateTimeLeft());
+
+          const timer = setInterval(() => {
+            setTimeLeft(calculateTimeLeft());
+          }, 1000);
+
+          return () => clearInterval(timer);
+        }, [onUnlock]);
+
+        return (
+          <section className="py-16 px-4 bg-white/50 dark:bg-rose-900/30 backdrop-blur-sm rounded-3xl my-8 mx-4 md:mx-auto max-w-4xl shadow-xl border border-rose-100 dark:border-rose-800">
+            <h2 className="text-3xl font-bold text-center text-rose-600 dark:text-rose-300 mb-8 font-cursive">
+              Countdown to the Big Day 🎂
+            </h2>
+
+            <div className="flex flex-wrap justify-center gap-4 md:gap-8">
+              {Object.entries(timeLeft).map(([unit, value]) => (
+                <motion.div 
+                  key={unit}
+                  className="flex flex-col items-center"
+                  initial={{ scale: 0.9, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                >
+                  <div className="w-20 h-20 md:w-24 md:h-24 bg-rose-400 rounded-2xl shadow-lg flex items-center justify-center transform rotate-3 hover:rotate-0 transition-all duration-300">
+                    <span className="text-3xl md:text-4xl font-bold text-white">{value}</span>
+                  </div>
+                  <span className="mt-2 text-rose-500 dark:text-rose-300 uppercase text-sm font-semibold tracking-wider">{unit}</span>
+                </motion.div>
+              ))}
+            </div>
+
+            <AnimatePresence>
+              {isBirthday && (
+                <motion.div 
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="mt-10 text-center p-6 bg-rose-100 dark:bg-rose-800 rounded-xl border-2 border-rose-300"
+                >
+                  <Gift className="w-12 h-12 mx-auto text-rose-600 mb-2 animate-bounce" />
+                  <h3 className="text-2xl font-bold text-rose-600 dark:text-rose-100">
+                    It's Jigyasa Day! 🎉💖
+                  </h3>
+                  <p className="text-rose-500 dark:text-rose-200">The page has been unlocked!</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </section>
+        );
+      };
+
+      // 3. Interactive Components
+      
+      // SecretLocker
+      const SecretLocker = () => {
+        const [input, setInput] = useState('');
+        const [isUnlocked, setIsUnlocked] = useState(false);
+        const [error, setError] = useState(false);
+
+        const handleUnlock = () => {
+          if (input.toUpperCase() === SECRET_PASSWORD) {
+            setIsUnlocked(true);
+            setError(false);
+          } else {
+            setError(true);
+            setTimeout(() => setError(false), 1000);
+          }
+        };
+
+        return (
+          <div className="bg-white dark:bg-rose-900 p-8 rounded-3xl shadow-xl max-w-md mx-auto text-center border border-rose-100 dark:border-rose-700">
+            <div className="flex justify-center mb-4">
+              {isUnlocked ? (
+                <Unlock className="w-12 h-12 text-green-500" />
+              ) : (
+                <Lock className="w-12 h-12 text-rose-400" />
+              )}
+            </div>
+            
+            <h3 className="text-2xl font-bold text-rose-600 dark:text-rose-200 mb-4">Secret Message Locker 🔒</h3>
+            
+            {!isUnlocked ? (
+              <div className="space-y-4">
+                <p className="text-gray-600 dark:text-rose-200">Enter the password to see a secret.</p>
+                <input
+                  type="password"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  className={`w-full p-3 rounded-xl border ${error ? 'border-red-500 bg-red-50' : 'border-rose-200 bg-rose-50'} dark:bg-rose-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-400 transition-all`}
+                  placeholder="Password..."
+                />
+                <button
+                  onClick={handleUnlock}
+                  className="w-full py-2 bg-rose-500 text-white rounded-xl font-bold hover:bg-rose-600 transition-colors shadow-lg"
+                >
+                  Unlock
+                </button>
+              </div>
+            ) : (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-rose-50 dark:bg-rose-800/50 p-4 rounded-xl">
+                <p className="text-lg font-medium text-rose-800 dark:text-rose-100 italic">
+                  "You are the poem I never knew how to write and this life is the story I have always wanted to tell. I love you, My Khushi." 🌹
+                </p>
+              </motion.div>
+            )}
+          </div>
+        );
+      };
+
+      // WishBox
+      const WishBox = () => {
+        const [wish, setWish] = useState('');
+        const [wishes, setWishes] = useState([]);
+
+        useEffect(() => {
+          const saved = localStorage.getItem('jigyasa_wishes');
+          if (saved) setWishes(JSON.parse(saved));
+        }, []);
+
+        const addWish = () => {
+          if (!wish.trim()) return;
+          const newWish = { id: Date.now(), text: wish, date: new Date().toLocaleDateString() };
+          const updated = [newWish, ...wishes];
+          setWishes(updated);
+          localStorage.setItem('jigyasa_wishes', JSON.stringify(updated));
+          setWish('');
+        };
+
+        return (
+          <div className="mt-12 max-w-2xl mx-auto p-6 bg-gradient-to-r from-rose-100 to-pink-100 dark:from-rose-900 dark:to-rose-950 rounded-3xl shadow-lg">
+            <h3 className="text-2xl font-bold text-rose-700 dark:text-rose-200 mb-4 flex items-center justify-center gap-2">
+              <Star className="fill-yellow-400 text-yellow-400" /> Make a Wish ✨
+            </h3>
+            <div className="flex gap-2 mb-6">
+              <input 
+                value={wish}
+                onChange={(e) => setWish(e.target.value)}
+                placeholder="Type a birthday wish..." 
+                className="flex-1 p-3 rounded-xl border-none focus:ring-2 focus:ring-rose-400 dark:bg-rose-800 dark:text-white"
+              />
+              <button onClick={addWish} className="bg-rose-500 text-white p-3 rounded-xl hover:bg-rose-600 transition-colors">
+                <Send className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="space-y-3 max-h-60 overflow-y-auto custom-scrollbar">
+              {wishes.map((w) => (
+                <motion.div 
+                  key={w.id} 
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="bg-white dark:bg-rose-800 p-3 rounded-lg shadow-sm border-l-4 border-rose-400"
+                >
+                  <p className="text-gray-700 dark:text-rose-100">{w.text}</p>
+                  <span className="text-xs text-gray-400 dark:text-rose-300">{w.date}</span>
+                </motion.div>
+              ))}
+              {wishes.length === 0 && <p className="text-center text-gray-500 italic">No wishes yet. Be the first!</p>}
+            </div>
+          </div>
+        );
+      };
+
+      // MiniGame
+      const MiniGame = () => {
+        const [score, setScore] = useState(0);
+        const [hearts, setHearts] = useState([]);
+
+        useEffect(() => {
+          const interval = setInterval(() => {
+            if (hearts.length < 5) {
+              setHearts(prev => [...prev, {
+                id: Date.now(),
+                x: Math.random() * 80 + 10,
+                y: -10
+              }]);
+            }
+          }, 1000);
+          return () => clearInterval(interval);
+        }, [hearts]);
+
+        useEffect(() => {
+          const loop = setInterval(() => {
+            setHearts(prev => prev.map(h => ({ ...h, y: h.y + 1 })).filter(h => h.y < 110));
+          }, 50);
+          return () => clearInterval(loop);
+        }, []);
+
+        const popHeart = (id) => {
+          setScore(s => s + 1);
+          setHearts(prev => prev.filter(h => h.id !== id));
+        };
+
+        return (
+          <div className="relative h-64 md:h-80 bg-rose-50 dark:bg-rose-900/50 rounded-3xl overflow-hidden border-2 border-rose-200 dark:border-rose-700 cursor-crosshair mt-12 mx-auto max-w-2xl">
+            <div className="absolute top-4 left-4 z-10 bg-white/80 dark:bg-rose-950/80 px-4 py-2 rounded-full backdrop-blur-sm shadow-sm">
+              <span className="font-bold text-rose-600">Hearts Collected: {score}</span>
+            </div>
+            <div className="absolute top-4 right-4 z-10 text-xs text-rose-400">Click hearts!</div>
+            
+            <AnimatePresence>
+              {hearts.map(h => (
+                <motion.button
+                  key={h.id}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1, top: `${h.y}%`, left: `${h.x}%` }}
+                  exit={{ scale: 1.5, opacity: 0 }}
+                  onClick={() => popHeart(h.id)}
+                  className="absolute focus:outline-none"
+                  style={{ top: `${h.y}%`, left: `${h.x}%` }}
+                >
+                  <Heart className="w-8 h-8 fill-rose-500 text-rose-600 drop-shadow-md" />
+                </motion.button>
+              ))}
+            </AnimatePresence>
+          </div>
+        );
+      };
+
+      // LoveNotes
+      const LoveNotes = () => {
+        const [index, setIndex] = useState(0);
+      
+        const next = () => setIndex((prev) => (prev + 1) % LOVE_NOTES.length);
+        const prev = () => setIndex((prev) => (prev - 1 + LOVE_NOTES.length) % LOVE_NOTES.length);
+      
+        useEffect(() => {
+          const timer = setInterval(next, 5000);
+          return () => clearInterval(timer);
+        }, []);
+      
+        return (
+          <div className="relative max-w-3xl mx-auto py-12 px-6">
+            <h2 className="text-3xl font-bold text-center text-rose-600 dark:text-rose-300 mb-8 font-cursive">Love Notes 💌</h2>
+            <div className="relative bg-white dark:bg-rose-800 rounded-2xl shadow-xl p-8 md:p-12 min-h-[200px] flex items-center justify-center text-center border border-rose-100 dark:border-rose-700">
+              <AnimatePresence mode='wait'>
+                <motion.p
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="text-xl md:text-2xl font-medium text-gray-700 dark:text-rose-100 italic"
+                >
+                  "{LOVE_NOTES[index]}"
+                </motion.p>
+              </AnimatePresence>
+              
+              <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 p-2 text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-700 rounded-full transition-colors">
+                ←
+              </button>
+              <button onClick={next} className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-700 rounded-full transition-colors">
+                →
+              </button>
+            </div>
+            <div className="flex justify-center gap-2 mt-4">
+                {LOVE_NOTES.map((_, i) => (
+                    <div key={i} className={`w-2 h-2 rounded-full transition-all ${i === index ? 'bg-rose-500 w-4' : 'bg-rose-200'}`} />
+                ))}
+            </div>
+          </div>
+        );
+      };
+
+      // Letter
+      const Letter = () => {
+        const [isOpen, setIsOpen] = useState(false);
+
+        return (
+            <>
+                <div className="flex justify-center py-10">
+                    <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setIsOpen(true)}
+                        className="group relative bg-rose-100 dark:bg-rose-900 p-8 rounded-lg shadow-xl cursor-pointer border-2 border-rose-200 dark:border-rose-700 hover:border-rose-400 transition-colors"
+                    >
+                        <Mail className="w-16 h-16 text-rose-500 mx-auto mb-2 group-hover:animate-bounce" />
+                        <span className="text-lg font-bold text-rose-700 dark:text-rose-200">Read Your Birthday Letter</span>
+                        <div className="absolute -top-2 -right-2">
+                            <span className="flex h-4 w-4 relative">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-4 w-4 bg-rose-500"></span>
+                            </span>
+                        </div>
+                    </motion.button>
+                </div>
+
+                <AnimatePresence>
+                    {isOpen && (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+                            <motion.div
+                                initial={{ scale: 0.5, opacity: 0, rotateX: 90 }}
+                                animate={{ scale: 1, opacity: 1, rotateX: 0 }}
+                                exit={{ scale: 0.5, opacity: 0 }}
+                                className="bg-[#fff0f5] dark:bg-rose-950 w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-xl shadow-2xl relative border-8 border-double border-rose-300"
+                            >
+                                <button 
+                                    onClick={() => setIsOpen(false)}
+                                    className="absolute top-4 right-4 p-2 bg-rose-200 rounded-full hover:bg-rose-300 transition-colors text-rose-800"
+                                >
+                                    <X className="w-5 h-5" />
+                                </button>
+                                
+                                <div className="p-8 md:p-12">
+                                    <div className="border-b-2 border-rose-200 pb-4 mb-6 text-center">
+                                        <Heart className="w-8 h-8 text-rose-500 mx-auto mb-2 fill-rose-500" />
+                                        <h2 className="text-2xl font-cursive font-bold text-rose-700 dark:text-rose-300">A Letter for Jigyasa</h2>
+                                    </div>
+                                    <div className="prose prose-rose dark:prose-invert max-w-none whitespace-pre-line leading-relaxed font-sans text-lg text-gray-700 dark:text-rose-100">
+                                        {LETTER_CONTENT}
+                                    </div>
+                                    <div className="mt-8 text-center">
+                                        <span className="text-3xl">💋</span>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        </div>
+                    )}
+                </AnimatePresence>
+            </>
+        );
+      };
+
+      // 4. Gallery Component
+      const photos = [
+        {
+          id: 1,
+          url: "https://advanced-coffee-rnw909rlwt.edgeone.app/photo_6208749636303308263_y.jpg",
+          caption: "My Beautiful Angel 💖"
+        },
+        {
+          id: 2,
+          url: "https://witty-aqua-fxr0vpxr9n.edgeone.app/photo_6104722251334140347_y.jpg",
+          caption: "That Smile ✨"
+        },
+        {
+          id: 3,
+          url: "blob:https://imagetoourl.vercel.app/250fb6e9-1b9b-406c-b043-d394d3a16698",
+          caption: "Just Perfect 🌹"
+        }
+      ];
+
+      const Gallery = () => {
+        return (
+          <section className="py-16 px-4 max-w-6xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold text-center text-rose-600 dark:text-rose-300 mb-12 font-cursive tracking-wider">
+              MY LOVE 💖
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {photos.map((photo, index) => (
+                <motion.div
+                  key={photo.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ scale: 1.03, zIndex: 10 }}
+                  className={`relative group cursor-pointer ${index === 0 ? 'md:col-span-2 lg:col-span-1' : ''}`}
+                >
+                  <div className="aspect-[4/5] overflow-hidden rounded-2xl border-4 border-white dark:border-rose-800 shadow-xl bg-rose-100">
+                    <img 
+                      src={photo.url} 
+                      alt={photo.caption}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-rose-900/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                      <p className="text-white font-bold text-xl drop-shadow-md font-cursive">{photo.caption}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+        );
+      };
+
+      // 5. MusicPlayer Component
+      const MusicPlayer = () => {
+        const [isPlaying, setIsPlaying] = useState(false);
+        const audioRef = useRef(null);
+
+        const togglePlay = () => {
+          if (audioRef.current) {
+            if (isPlaying) {
+              audioRef.current.pause();
+            } else {
+              audioRef.current.play();
+            }
+            setIsPlaying(!isPlaying);
+          }
+        };
+
+        return (
+          <motion.div 
+            className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-50"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <audio ref={audioRef} loop>
+              <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg" />
+            </audio>
+
+            <div className="bg-white/90 dark:bg-rose-950/90 backdrop-blur-md p-3 rounded-full shadow-2xl border border-rose-200 dark:border-rose-700 flex items-center gap-3 pr-5">
+              <button 
+                onClick={togglePlay}
+                className={`p-3 rounded-full transition-all duration-300 ${isPlaying ? 'bg-rose-500 text-white animate-spin-slow' : 'bg-rose-100 text-rose-500 dark:bg-rose-900'}`}
+              >
+                {isPlaying ? <Pause size={20} /> : <Play size={20} className="ml-1" />}
+              </button>
+              
+              <div className="hidden md:block">
+                <p className="text-xs font-bold text-rose-800 dark:text-rose-200">Birthday Lo-Fi</p>
+                <div className="flex items-center gap-1">
+                  <div className={`w-1 h-3 bg-rose-400 rounded-full ${isPlaying ? 'animate-pulse' : ''}`} style={{ animationDelay: '0.1s' }}></div>
+                  <div className={`w-1 h-5 bg-rose-500 rounded-full ${isPlaying ? 'animate-pulse' : ''}`} style={{ animationDelay: '0.2s' }}></div>
+                  <div className={`w-1 h-2 bg-rose-400 rounded-full ${isPlaying ? 'animate-pulse' : ''}`} style={{ animationDelay: '0.3s' }}></div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        );
+      };
+
+      // 6. Main App Component
+      const App = () => {
+        const [darkMode, setDarkMode] = useState(false);
+        const [isUnlocked, setIsUnlocked] = useState(false);
+
+        useEffect(() => {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            setDarkMode(true);
+          }
+        }, []);
+
+        useEffect(() => {
+          if (darkMode) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        }, [darkMode]);
+
+        const handleUnlock = () => {
+          setIsUnlocked(true);
+        };
+
+        return (
+          <div className="min-h-screen relative overflow-x-hidden">
+            
+            <button 
+              onClick={() => setDarkMode(!darkMode)}
+              className="fixed top-4 right-4 z-50 p-3 rounded-full bg-white/80 dark:bg-rose-950/80 shadow-lg backdrop-blur-sm text-rose-500 dark:text-rose-200 hover:scale-110 transition-transform"
+            >
+              {darkMode ? <Sun size={24} /> : <Moon size={24} />}
+            </button>
+
+            <MusicPlayer />
+
+            <Hero />
+            
+            <div className="bg-white dark:bg-rose-950 transition-colors duration-500">
+              
+              <Countdown onUnlock={handleUnlock} />
+
+              <AnimatePresence>
+                {isUnlocked ? (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    transition={{ duration: 1 }}
+                  >
+                    <div className="py-20 px-6 text-center max-w-3xl mx-auto">
+                      <h2 className="text-3xl font-bold text-rose-600 dark:text-rose-300 mb-6 font-cursive">About The Birthday Girl</h2>
+                      <div className="flex flex-wrap justify-center gap-3 mb-8">
+                        {NICKNAMES.map((name) => (
+                          <span key={name} className="px-4 py-2 bg-rose-100 dark:bg-rose-900 text-rose-600 dark:text-rose-200 rounded-full text-sm font-bold tracking-widest shadow-sm">
+                            {name}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="text-lg text-gray-600 dark:text-rose-100 leading-relaxed">
+                        To the girl who lights up every room she enters. You are a unique blend of kindness, strength, and pure magic. 
+                        Every day with you feels like a celebration. Here's to another year of you being absolutely wonderful! ✨
+                      </p>
+                    </div>
+
+                    <div className="bg-rose-50 dark:bg-rose-900/30 py-10">
+                       <Gallery />
+                    </div>
+
+                    <LoveNotes />
+                    
+                    <div className="py-16 px-4 container mx-auto">
+                       <h2 className="text-3xl font-bold text-center text-rose-600 dark:text-rose-300 mb-12 font-cursive">Fun Zone 🎈</h2>
+                       <div className="grid md:grid-cols-2 gap-8 items-start">
+                          <div className="space-y-8">
+                              <SecretLocker />
+                              <WishBox />
+                          </div>
+                          <div className="space-y-8">
+                              <MiniGame />
+                              <Letter />
+                          </div>
+                       </div>
+                    </div>
+
+                    <footer className="py-10 bg-rose-100 dark:bg-rose-900 text-center border-t border-rose-200 dark:border-rose-800">
+                      <div className="flex items-center justify-center gap-2 mb-2">
+                        <span className="text-rose-600 dark:text-rose-300 font-medium">Made with</span>
+                        <Heart className="w-4 h-4 text-red-500 fill-red-500 animate-pulse" />
+                        <span className="text-rose-600 dark:text-rose-300 font-medium">by {SENDER_NAME}</span>
+                      </div>
+                      <p className="text-rose-400 dark:text-rose-400 text-sm tracking-widest">23 • 11 • 2024</p>
+                    </footer>
+                  </motion.div>
+                ) : (
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="py-20 text-center"
+                  >
+                    <Lock className="w-16 h-16 mx-auto text-rose-300 mb-4" />
+                    <p className="text-rose-400 font-medium">Surprises are locked until the special moment! 🔒</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        );
+      };
+
+      // --- MOUNT ---
+      const rootElement = document.getElementById('root');
+      if (!rootElement) {
+        throw new Error("Could not find root element to mount to");
+      }
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(<App />);
+    </script>
+  </body>
+</html>
